@@ -1,19 +1,16 @@
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-        std::vector<int> solution;
-        for( int i = 0; i < nums.size(); ++i )
-        {
-            for( int j = 0; j < nums.size(); ++j )
-            {
-                if( i != j && nums[i] + nums[j] == target )
-                {
-                    solution.push_back( i );
-                    solution.push_back( j );
-                    return solution;
-                }
-            }
-        }
-        return solution;
-    }
+	vector<int> twoSum( vector<int>& nums,int target )
+	{
+		unordered_map<int,int> count;
+		for( int i = 0; i < nums.size(); ++i )
+		{
+			int value = target - nums[i];
+			if( count.find( value ) != count.end() )
+				return { count[value], i };
+			
+			count[nums[i]] = i;
+		}
+		return{};
+	}
 };
