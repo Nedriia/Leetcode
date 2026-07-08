@@ -8,9 +8,9 @@ public:
 			int value = target - nums[i];
 			if( count.find( value ) != count.end() )
 				return { count[value], i };
-			
+
 			count[nums[i]] = i;
 		}
-		return{};
+		return {};
 	}
 };
