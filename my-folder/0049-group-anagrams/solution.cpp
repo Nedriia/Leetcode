@@ -2,27 +2,24 @@ class Solution {
 public:
 	vector<vector<string>> groupAnagrams( vector<string>& strs )
 	{
-		unordered_map<string,vector<int>> check;
+		unordered_map<string,vector<string>> words;
 		for( int i = 0; i < strs.size(); ++i )
 		{
 			string str = strs[ i ];
 			sort( str.begin(),str.end() );
-
-			if( check.find( str ) != check.end() )
-			{
-				check[ str ].push_back( i );
-			}
+			if( words.find( str ) != words.end() )
+				words[ str ].push_back( strs[i] );
 			else
-				check.insert( { str, {i} } );
+				words.insert( { str, { strs[ i ] } } );
 		}
 
-		vector<vector<string>> result( check.size() );
-		int iIndex = 0;
-		for( auto it = check.begin(); it != check.end(); ++it, ++iIndex )
+		vector<vector<string>> ans ( words.size() );
+		int index = 0;
+		for( auto it = words.begin(); it != words.end(); ++it, ++index )
 		{
 			for( int k = 0; k < it->second.size(); ++k )
-				result[ iIndex ].push_back( strs[ it->second[k] ] );
+				ans[ index ].push_back( it->second[k] );
 		}
-		return result;
+		return ans;
 	}
 };
