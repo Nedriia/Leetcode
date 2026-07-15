@@ -2,15 +2,16 @@ class Solution {
 public:
 	int subarraySum( vector<int>& nums,int k )
 	{
-		int curr = 0;
+		int sum = 0;
 		unordered_map<int,int> count;
 		count[0] = 1;
+		
 		int ans = 0;
-		for( int val : nums )
+		for( int i = 0; i < nums.size(); ++i )
 		{
-			curr += val;
-			ans += count[ curr - k ];
-			count[ curr ]++;
+			sum += nums[i];
+			ans += count[ sum - k ];
+			count[ sum ]++;
 		}
 		return ans;
 	}
