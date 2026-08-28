@@ -1,64 +1,45 @@
 class Solution {
 public:
-	ListNode* m_pHead = nullptr;
-	ListNode* m_pHeadHalf = nullptr;
-	void FindHalf()
+	ListNode* FindMiddle( ListNode* head )
 	{
-		ListNode* pCurrent = m_pHead;
-		int n = 0;
-		while( pCurrent->next != nullptr )
+		ListNode* middle = head;
+		ListNode* fast = head;
+		while( fast != nullptr )
 		{
-			pCurrent = pCurrent->next;
-			n++;
+			middle = middle->next;
+			fast = fast->next->next;
 		}
-
-		m_pHeadHalf = pCurrent;
-		RevertLastHalf( pCurrent, n );
+		return ReverseMiddle( middle );
 	}
 
-	void RevertLastHalf( ListNode* pHead, int iIndex )
+	ListNode* ReverseMiddle( ListNode* middleNode )
 	{
-		iIndex = ( iIndex + 1 ) / 2;
-		ListNode* pPrev = nullptr;
-
-		int i = 0;
-		ListNode* pCurrent = m_pHead;
-		while( pCurrent != nullptr )
+		ListNode* prev = nullptr;
+		ListNode* current = middleNode;
+		while( current != nullptr )
 		{
-			if( i >= iIndex )
-			{
-				ListNode* pTemp = pCurrent;
-				pCurrent = pCurrent->next;
-				if( i == iIndex )
-					pTemp->next = nullptr;
-				else
-					pTemp->next = pPrev;
-				pPrev = pTemp;
-				m_pHeadHalf = pTemp;
-			}
-			else
-			{
-				pPrev = pCurrent;
-				pCurrent = pCurrent->next;
-			}
-			i++;
+			ListNode* node = current->next;
+			current->next = prev;
+			prev = current;
+			current = node;
 		}
+		return prev;
 	}
 
 	int pairSum( ListNode* head )
 	{
-		m_pHead = head;
-		FindHalf();
-		ListNode* pCurrent = m_pHead;
-		ListNode* pHalf = m_pHeadHalf;
-		int iMax = 0;
-		while( pHalf != nullptr )
+		//check middle of list
+		ListNode* middle = FindMiddle( head );
+		//fast slow search max
+		ListNode* fast = middle;
+		ListNode* slow = head;
+		int ans = INT32_MIN;
+		while( fast != nullptr )
 		{
-			iMax = max( pCurrent->val + pHalf->val, iMax );
-			pCurrent = pCurrent->next;
-			pHalf = pHalf->next;
+			ans = max( ans, fast->val + slow->val );
+			fast = fast->next;
+			slow = slow->next;
 		}
-		return iMax;
+		return ans;
 	}
 };
-
