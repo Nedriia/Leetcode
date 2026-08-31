@@ -10,22 +10,17 @@
  */
 class Solution {
 public:
-	ListNode* solve( ListNode* pPrev, ListNode* pNode )
-	{
-		if( pNode )
-		{
-			ListNode* pnext = pNode->next;
-			pNode->next = pPrev;
-			pPrev = pNode;
-			pNode = pnext;
-			return solve( pPrev, pNode );
-		}
-		return pPrev;
-	}
 	ListNode* reverseList( ListNode* head )
 	{
 		ListNode* prev = nullptr;
 		ListNode* pCurr = head;
-		return solve( prev, pCurr );
+		while( pCurr )
+		{
+			ListNode* nextNode = pCurr->next;
+			pCurr->next = prev;
+			prev = pCurr;
+			pCurr = nextNode;
+		}
+		return prev;
 	}
 };
