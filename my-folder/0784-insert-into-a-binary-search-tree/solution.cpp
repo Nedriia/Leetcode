@@ -15,31 +15,36 @@ public:
 	{
 		if( root == nullptr )
 			return new TreeNode( val );
-		
-		TreeNode* pCurrent = root;
-		while( pCurrent != nullptr )
+
+		stack<TreeNode*> nodes;
+		nodes.push( root );
+
+		while( !nodes.empty() )
 		{
-			if( val < pCurrent->val )
+			auto node = nodes.top();
+			nodes.pop();
+
+			if( val > node->val )
 			{
-				if( pCurrent->left == nullptr )
+				if( node->right != nullptr )
+					nodes.push( node->right );
+				else
 				{
-					pCurrent->left = new TreeNode( val );
+					node->right = new TreeNode( val );
 					return root;
 				}
-				else
-					pCurrent = pCurrent->left;
 			}
 			else
 			{
-				if( pCurrent->right == nullptr )
+				if( node->left != nullptr )
+					nodes.push( node->left );
+				else
 				{
-					pCurrent->right = new TreeNode( val );
+					node->left = new TreeNode( val );
 					return root;
 				}
-				else
-					pCurrent = pCurrent->right;
 			}
 		}
-		return root;
+		return nullptr;
 	}
 };
