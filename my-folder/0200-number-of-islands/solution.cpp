@@ -1,52 +1,43 @@
 class Solution {
 public:
-	map<pair<int,int>,vector<pair<int,int>>> nodes;
-	set<pair<int,int>> seen;
+	vector<vector<char>> grid;
+	vector<vector<bool>> seen;
+	vector<vector<int>> directions = { { 0, 1 },{ 1, 0 },{ 0, -1 },{ -1, 0 } };
 
-	void dfs( pair<int,int> coords )
+	void dfs( int row, int col )
 	{
-		seen.insert( coords );
-		auto it = nodes.find( coords );
-		if( it != nodes.end() )
+		for( vector<int>& direction : directions )
 		{
-			for( auto node : it->second )
+			int rowN = row + direction[0];
+			int colN = col + direction[1];
+			if(  0 <= rowN && rowN < grid.size() && 0 <= colN && colN < grid[0].size() && grid[ rowN ][ colN ] == '1' && !seen[ rowN ][ colN ] )
 			{
-				if( seen.find( node ) == seen.end() )
-					dfs( node );
+				seen[ rowN ][ colN ] = true;
+				dfs( rowN, colN );
 			}
 		}
 	}
 	int numIslands( vector<vector<char>>& grid )
 	{
+		this->grid = grid;
+		int ans = 0;
 		int m = grid.size();
+		int n = grid[ 0 ].size();
+		seen = vector( m,vector<bool>( n,false ) );
+
 		for( int i = 0; i < m; ++i )
 		{
-			int n = grid[i].size();
 			for( int k = 0; k < n; ++k )
 			{
-				if( k + 1 < n && grid[i][k + 1] == '1' )
-					nodes[{i,k}].push_back({i,k + 1});
-				if( i + 1 < m && grid[i+1][k] == '1' )
-					nodes[{i,k}].push_back( { i+1,k } );
-				if( i - 1 >=0 && grid[ i - 1 ][ k ] == '1' )
-					nodes[ {i,k} ].push_back( { i - 1,k } );
-				if( k - 1 >= 0 && grid[ i ][ k - 1 ] == '1' )
-					nodes[ {i,k} ].push_back( { i,k - 1 } );
+				if( grid[ i ][ k ] == '1' && seen[i][k] == false )
+				{
+					++ans;
+					seen[i][k] = true;
+					dfs( i,k );
+				}
 			}
 		}
 
-		int ans = 0;
-		for( int i = 0; i < m; ++i )
-		{
-			int n = grid[ i ].size();
-			for( int k = 0; k < n; ++k )
-			{
-				if( seen.count({i,k} ) ) continue;
-				if( grid[i][k] == '0' ) continue;
-				++ans;
-				dfs( {i,k } );
-			}
-		}
 		return ans;
 	}
 };
